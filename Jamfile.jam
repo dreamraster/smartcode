@@ -1,0 +1,43 @@
+SubDir TOP ;
+
+C.RuntimeType * : static ;
+
+SRCS =
+		config.c
+		config.h
+		debug.c
+		debug.h
+		error.c
+		error.h
+		grammar.c
+		grammar.h
+		grammar_decl.c
+		grammar_pp.c
+		in.c
+		in.h
+		indent.c
+		indent.h
+		indent_cmt.c
+		indent_eol.c
+		indent_pp.c
+		indent_spaces.c
+		indent_special.c
+		lexi.c
+		lexi.h
+		main.c
+		os.h
+		out.c
+		out.h
+		tools.c
+		tools.h
+		tools_cmt.c
+;
+
+switch $(CONFIG) 
+{
+	case debug : C.OutputPostfix : ;
+	case release : C.OutputPostfix : ;
+}
+
+C.Application sc : $(SRCS) ;
+
